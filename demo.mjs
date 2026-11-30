@@ -141,9 +141,13 @@ const mf_avail = [
 ];
 
 // Fulfillment Request: s_forward(col5) → f_start(col0) — adjacent
+// Route LEFT between col3 and col4 (clear of s_reject at col5) so label lands in empty space
+const mf_fulfill_x = C[3] + TASK_W + (C[4] - C[3] - TASK_W) / 2; // between col3 right edge and col4 left edge
 const mf_fulfill = [
   [mid(sales.forward).cx, mid(sales.forward).b],
-  [mid(sales.forward).cx, P2 + P2H + POOL_GAP/2],
+  [mid(sales.forward).cx, mid(sales.forward).b + 15],
+  [mf_fulfill_x,          mid(sales.forward).b + 15],
+  [mf_fulfill_x,          P2 + P2H + POOL_GAP/2],
   [mid(ful.start).cx,     P2 + P2H + POOL_GAP/2],
   [mid(ful.start).cx,     ful.start.y],
 ];

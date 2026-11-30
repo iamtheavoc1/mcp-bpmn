@@ -10,6 +10,7 @@ import { registerAnalyzeTool } from "./tools/analyze.js";
 import { registerConvertTool } from "./tools/convert.js";
 import { registerFormatTool } from "./tools/format.js";
 import { registerBenchmarkTool } from "./tools/benchmark.js";
+import { registerRefactorTool } from "./tools/refactor.js";
 
 const server = new McpServer(
   {
@@ -32,6 +33,7 @@ registerAnalyzeTool(server);
 registerConvertTool(server);
 registerFormatTool(server);
 registerBenchmarkTool(server);
+registerRefactorTool(server);
 
 // Start the server with stdio transport
 async function main() {

@@ -541,8 +541,92 @@ async function layoutCollaboration(xml: string): Promise<string> {
     }
   }
 
+  // ─── Crossing minimization: align pools by message flow anchors ───
+  // For each pool, find the primary incoming message flow and shift
+  // the pool's content so the target element aligns horizontally
+  // with the source element in the source pool.
+
+  // Build a shape-center-X lookup per pool (before stacking, Y=0-relative)
+  const poolShapeX = new Map<string, Map<string, number>>(); // participantId -> elementId -> centerX
+  for (const pl of poolLayouts) {
+    const map = new Map<string, number>();
+    for (const s of pl.shapes) {
+      map.set(s.elementId, s.x + s.w / 2);
+    }
+    poolShapeX.set(pl.participantId, map);
+  }
+
+  // For each pool (except the first), compute alignment offset
+  for (let i = 1; i < poolLayouts.length; i++) {
+    const pl = poolLayouts[i];
+    const tgtMap = poolShapeX.get(pl.participantId);
+    if (!tgtMap) continue;
+
+    // Find message flows targeting elements in this pool
+    const anchors: Array<{ srcX: number; tgtX: number }> = [];
+    for (const mf of messageFlows) {
+      const tgtId = mf.targetRef?.id;
+      const srcId = mf.sourceRef?.id;
+      if (!tgtId || !srcId) continue;
+
+      // Is the target in this pool?
+      if (!tgtMap.has(tgtId) && tgtId !== pl.participantId) continue;
+
+      // Find the source in an earlier pool
+      const srcPart = elementToParticipant.get(srcId);
+      if (!srcPart) continue;
+      const srcMap = poolShapeX.get(srcPart);
+      if (!srcMap) continue;
+      const srcX = srcMap.get(srcId);
+      const tgtX = tgtMap.get(tgtId);
+      if (srcX !== undefined && tgtX !== undefined) {
+        anchors.push({ srcX, tgtX });
+      }
+    }
+
+    if (anchors.length === 0) continue;
+
+    // Use the first anchor (typically the start event receiving a message)
+    // to compute the offset. Use the one with the leftmost target as primary.
+    anchors.sort((a, b) => a.tgtX - b.tgtX);
+    const primary = anchors[0];
+    const shiftX = primary.srcX - primary.tgtX;
+
+    if (Math.abs(shiftX) < 5) continue; // already aligned
+
+    // Shift all shapes and edges in this pool
+    for (const s of pl.shapes) {
+      s.x += shiftX;
+    }
+    for (const e of pl.edges) {
+      for (const wp of e.waypoints) {
+        wp.x += shiftX;
+      }
+    }
+
+    // Update the X lookup
+    for (const s of pl.shapes) {
+      tgtMap.set(s.elementId, s.x + s.w / 2);
+    }
+
+    // Recalculate pool width
+    let maxContentX = 0;
+    for (const s of pl.shapes) {
+      maxContentX = Math.max(maxContentX, s.x + s.w);
+    }
+    for (const e of pl.edges) {
+      for (const wp of e.waypoints) {
+        maxContentX = Math.max(maxContentX, wp.x);
+      }
+    }
+    pl.poolW = Math.max(pl.poolW, maxContentX + POOL_PAD_RIGHT);
+  }
+
   // Make all pools the same width
   uniformWidth = Math.max(uniformWidth, 600);
+  for (const pl of poolLayouts) {
+    uniformWidth = Math.max(uniformWidth, pl.poolW);
+  }
   for (const pl of poolLayouts) {
     pl.poolW = uniformWidth;
   }

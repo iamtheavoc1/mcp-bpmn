@@ -386,17 +386,69 @@ function check7PMG(processes: BpmnProcess[]): BenchmarkIssue[] {
     }
 
     // G4: Model as structured as possible (split-join matching)
+    // A splitting gateway where one branch terminates (reaches only end events
+    // without rejoining the main flow) is a "guard" / "exception" pattern
+    // and does NOT require a matching join gateway.
+    const endEventIds = new Set(
+      events
+        .filter((e) => e.$type === ELEMENT_TYPES.END_EVENT)
+        .map((e) => e.id)
+    );
+
+    // Build adjacency for reachability analysis
+    const g4Outgoing = new Map<string, string[]>();
+    for (const el of allElements) {
+      if (el.id && el.$type !== ELEMENT_TYPES.SEQUENCE_FLOW) {
+        g4Outgoing.set(el.id, []);
+      }
+    }
+    for (const el of allElements) {
+      if (el.$type === ELEMENT_TYPES.SEQUENCE_FLOW) {
+        const flow = el as any;
+        const src = flow.sourceRef?.id;
+        const tgt = flow.targetRef?.id;
+        if (src && tgt) g4Outgoing.get(src)?.push(tgt);
+      }
+    }
+
+    // Check if all paths from a node lead exclusively to end events
+    function branchTerminates(startId: string, excludeGwId: string): boolean {
+      const visited = new Set<string>();
+      const stack = [startId];
+      while (stack.length > 0) {
+        const id = stack.pop()!;
+        if (visited.has(id)) continue;
+        visited.add(id);
+        if (endEventIds.has(id)) continue; // terminal — good
+        const succs = g4Outgoing.get(id) || [];
+        if (succs.length === 0) return false; // dead end, not terminal
+        for (const s of succs) {
+          if (s === excludeGwId) return false; // loops back — not a guard
+          stack.push(s);
+        }
+      }
+      return visited.size > 0;
+    }
+
     const splitGateways = gateways.filter(
       (g) => ((g as any).outgoing || []).length > 1
     );
     const joinGateways = gateways.filter(
       (g) => ((g as any).incoming || []).length > 1
     );
-    // Simple heuristic: each split gateway type should have a matching join
+
     const splitTypes = new Map<string, number>();
     const joinTypes = new Map<string, number>();
-    for (const g of splitGateways)
+    for (const g of splitGateways) {
+      const outFlows: any[] = (g as any).outgoing || [];
+      // Guard pattern: at least one branch terminates (reaches only end events)
+      const hasTerminatingBranch = outFlows.some((f: any) => {
+        const targetId = f.targetRef?.id;
+        return targetId && branchTerminates(targetId, g.id!);
+      });
+      if (hasTerminatingBranch) continue;
       splitTypes.set(g.$type, (splitTypes.get(g.$type) || 0) + 1);
+    }
     for (const g of joinGateways)
       joinTypes.set(g.$type, (joinTypes.get(g.$type) || 0) + 1);
     for (const [type, count] of splitTypes) {
@@ -492,7 +544,9 @@ function checkLabels(processes: BpmnProcess[]): BenchmarkIssue[] {
     }
 
     // Splitting gateways should have labels on outgoing flows
+    // Exception: parallel gateways don't need labels (all branches are always taken)
     for (const gw of gateways) {
+      if (gw.$type === ELEMENT_TYPES.PARALLEL_GATEWAY) continue;
       const outgoing = (gw as any).outgoing || [];
       if (outgoing.length > 1) {
         const unlabeledFlows = outgoing.filter(

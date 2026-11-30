@@ -1,0 +1,775 @@
+{
+  "shapes": [
+    {
+      "id": "c_start",
+      "x": 245,
+      "y": 241,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "c_start_label",
+      "x": 229,
+      "y": 277,
+      "w": 68,
+      "h": 14
+    },
+    {
+      "id": "c_browse",
+      "x": 395,
+      "y": 219,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "c_order",
+      "x": 545,
+      "y": 219,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "c_gwAvail",
+      "x": 695,
+      "y": 234,
+      "w": 50,
+      "h": 50
+    },
+    {
+      "id": "c_gwAvail_label",
+      "x": 697,
+      "y": 284,
+      "w": 46,
+      "h": 14
+    },
+    {
+      "id": "c_pay",
+      "x": 845,
+      "y": 219,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "c_receive",
+      "x": 1145,
+      "y": 219,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "c_confirm",
+      "x": 1295,
+      "y": 219,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "c_endOk",
+      "x": 1445,
+      "y": 241,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "c_endOk_label",
+      "x": 1420,
+      "y": 277,
+      "w": 87,
+      "h": 14
+    },
+    {
+      "id": "c_endNo",
+      "x": 845,
+      "y": 351,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "c_endNo_label",
+      "x": 823,
+      "y": 387,
+      "w": 81,
+      "h": 14
+    },
+    {
+      "id": "cf4_label",
+      "x": 786,
+      "y": 234,
+      "w": 18,
+      "h": 14
+    },
+    {
+      "id": "cf5_label",
+      "x": 728,
+      "y": 317,
+      "w": 15,
+      "h": 14
+    },
+    {
+      "id": "s_start",
+      "x": 245,
+      "y": 571,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "s_start_label",
+      "x": 224,
+      "y": 607,
+      "w": 78,
+      "h": 14
+    },
+    {
+      "id": "s_validate",
+      "x": 395,
+      "y": 549,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "s_credit",
+      "x": 545,
+      "y": 549,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "s_gwCredit",
+      "x": 695,
+      "y": 564,
+      "w": 50,
+      "h": 50
+    },
+    {
+      "id": "s_gwCredit_label",
+      "x": 693,
+      "y": 614,
+      "w": 55,
+      "h": 14
+    },
+    {
+      "id": "s_approve",
+      "x": 845,
+      "y": 549,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "s_forward",
+      "x": 995,
+      "y": 549,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "s_gwMerge",
+      "x": 1145,
+      "y": 564,
+      "w": 50,
+      "h": 50
+    },
+    {
+      "id": "s_end",
+      "x": 1295,
+      "y": 571,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "s_end_label",
+      "x": 1280,
+      "y": 607,
+      "w": 66,
+      "h": 14
+    },
+    {
+      "id": "s_reject",
+      "x": 995,
+      "y": 659,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "sf4_label",
+      "x": 786,
+      "y": 564,
+      "w": 18,
+      "h": 14
+    },
+    {
+      "id": "sf5_label",
+      "x": 728,
+      "y": 647,
+      "w": 15,
+      "h": 14
+    },
+    {
+      "id": "f_start",
+      "x": 245,
+      "y": 901,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "f_start_label",
+      "x": 238,
+      "y": 937,
+      "w": 53,
+      "h": 27
+    },
+    {
+      "id": "f_pick",
+      "x": 395,
+      "y": 879,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "f_pack",
+      "x": 545,
+      "y": 879,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "f_quality",
+      "x": 695,
+      "y": 879,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "f_gwQc",
+      "x": 845,
+      "y": 894,
+      "w": 50,
+      "h": 50
+    },
+    {
+      "id": "f_gwQc_label",
+      "x": 839,
+      "y": 944,
+      "w": 63,
+      "h": 14
+    },
+    {
+      "id": "f_ship",
+      "x": 995,
+      "y": 879,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "f_notify",
+      "x": 1145,
+      "y": 879,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "f_end",
+      "x": 1295,
+      "y": 901,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "f_end_label",
+      "x": 1289,
+      "y": 937,
+      "w": 50,
+      "h": 27
+    },
+    {
+      "id": "ff5_label",
+      "x": 936,
+      "y": 894,
+      "w": 18,
+      "h": 14
+    },
+    {
+      "id": "ff6_label",
+      "x": 650,
+      "y": 959,
+      "w": 15,
+      "h": 14
+    },
+    {
+      "id": "fi_start",
+      "x": 695,
+      "y": 1161,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "fi_start_label",
+      "x": 690,
+      "y": 1197,
+      "w": 48,
+      "h": 27
+    },
+    {
+      "id": "fi_verify",
+      "x": 845,
+      "y": 1139,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "fi_invoice",
+      "x": 995,
+      "y": 1139,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "fi_send",
+      "x": 1145,
+      "y": 1139,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "fi_record",
+      "x": 1295,
+      "y": 1139,
+      "w": 100,
+      "h": 80
+    },
+    {
+      "id": "fi_end",
+      "x": 1445,
+      "y": 1161,
+      "w": 36,
+      "h": 36
+    },
+    {
+      "id": "fi_end_label",
+      "x": 1439,
+      "y": 1197,
+      "w": 49,
+      "h": 27
+    },
+    {
+      "id": "MF_order_label",
+      "x": 397,
+      "y": 432,
+      "w": 65,
+      "h": 14
+    },
+    {
+      "id": "MF_avail_label",
+      "x": 557,
+      "y": 466,
+      "w": 52,
+      "h": 14
+    },
+    {
+      "id": "MF_fulfill_label",
+      "x": 810,
+      "y": 714,
+      "w": 53,
+      "h": 27
+    },
+    {
+      "id": "MF_payment_label",
+      "x": 1778,
+      "y": 759,
+      "w": 44,
+      "h": 14
+    },
+    {
+      "id": "MF_tracking_label",
+      "x": 1648,
+      "y": 619,
+      "w": 64,
+      "h": 14
+    },
+    {
+      "id": "MF_invoice_label",
+      "x": 1903,
+      "y": 774,
+      "w": 35,
+      "h": 14
+    }
+  ],
+  "labels": [
+    {
+      "id": "Pool_Cust",
+      "text": "Customer",
+      "x": 203,
+      "y": 283,
+      "w": 14,
+      "h": 52
+    },
+    {
+      "id": "c_start_label",
+      "text": "Need Product",
+      "x": 229,
+      "y": 277,
+      "w": 67,
+      "h": 12
+    },
+    {
+      "id": "c_browse",
+      "text": "Browse Catalog",
+      "x": 403,
+      "y": 252,
+      "w": 85,
+      "h": 14
+    },
+    {
+      "id": "c_order",
+      "text": "Place Order",
+      "x": 563,
+      "y": 252,
+      "w": 64,
+      "h": 14
+    },
+    {
+      "id": "c_gwAvail_label",
+      "text": "In Stock?",
+      "x": 697,
+      "y": 284,
+      "w": 46,
+      "h": 12
+    },
+    {
+      "id": "c_pay",
+      "text": "Make Payment",
+      "x": 855,
+      "y": 252,
+      "w": 80,
+      "h": 14
+    },
+    {
+      "id": "c_receive",
+      "text": "Receive Shipment",
+      "x": 1170,
+      "y": 244,
+      "w": 51,
+      "h": 28
+    },
+    {
+      "id": "c_confirm",
+      "text": "Confirm Receipt",
+      "x": 1324,
+      "y": 244,
+      "w": 45,
+      "h": 28
+    },
+    {
+      "id": "c_endOk_label",
+      "text": "Product Received",
+      "x": 1420,
+      "y": 277,
+      "w": 87,
+      "h": 12
+    },
+    {
+      "id": "c_endNo_label",
+      "text": "Order Cancelled",
+      "x": 823,
+      "y": 387,
+      "w": 80,
+      "h": 12
+    },
+    {
+      "id": "cf4_label",
+      "text": "Yes",
+      "x": 786,
+      "y": 234,
+      "w": 18,
+      "h": 12
+    },
+    {
+      "id": "cf5_label",
+      "text": "No",
+      "x": 728,
+      "y": 317,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "id": "Pool_Sales",
+      "text": "Sales Department",
+      "x": 203,
+      "y": 591,
+      "w": 14,
+      "h": 96
+    },
+    {
+      "id": "s_start_label",
+      "text": "Order Received",
+      "x": 224,
+      "y": 607,
+      "w": 77,
+      "h": 12
+    },
+    {
+      "id": "s_validate",
+      "text": "Validate Order",
+      "x": 407,
+      "y": 582,
+      "w": 77,
+      "h": 14
+    },
+    {
+      "id": "s_credit",
+      "text": "Credit Check",
+      "x": 560,
+      "y": 582,
+      "w": 69,
+      "h": 14
+    },
+    {
+      "id": "s_gwCredit_label",
+      "text": "Credit OK?",
+      "x": 693,
+      "y": 614,
+      "w": 54,
+      "h": 12
+    },
+    {
+      "id": "s_approve",
+      "text": "Approve Order",
+      "x": 856,
+      "y": 582,
+      "w": 79,
+      "h": 14
+    },
+    {
+      "id": "s_forward",
+      "text": "Forward to Fulfillment",
+      "x": 1016,
+      "y": 574,
+      "w": 61,
+      "h": 28
+    },
+    {
+      "id": "s_end_label",
+      "text": "Order Closed",
+      "x": 1280,
+      "y": 607,
+      "w": 65,
+      "h": 12
+    },
+    {
+      "id": "s_reject",
+      "text": "Reject Order",
+      "x": 1011,
+      "y": 692,
+      "w": 68,
+      "h": 14
+    },
+    {
+      "id": "sf4_label",
+      "text": "Yes",
+      "x": 786,
+      "y": 564,
+      "w": 18,
+      "h": 12
+    },
+    {
+      "id": "sf5_label",
+      "text": "No",
+      "x": 728,
+      "y": 647,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "id": "Pool_Ful",
+      "text": "Fulfillment",
+      "x": 203,
+      "y": 907,
+      "w": 14,
+      "h": 55
+    },
+    {
+      "id": "f_start_label",
+      "text": "Fulfillment Request",
+      "x": 238,
+      "y": 937,
+      "w": 53,
+      "h": 25
+    },
+    {
+      "id": "f_pick",
+      "text": "Pick Items",
+      "x": 417,
+      "y": 912,
+      "w": 55,
+      "h": 14
+    },
+    {
+      "id": "f_pack",
+      "text": "Pack Order",
+      "x": 565,
+      "y": 912,
+      "w": 61,
+      "h": 14
+    },
+    {
+      "id": "f_quality",
+      "text": "Quality Check",
+      "x": 708,
+      "y": 912,
+      "w": 75,
+      "h": 14
+    },
+    {
+      "id": "f_gwQc_label",
+      "text": "QC Passed?",
+      "x": 839,
+      "y": 944,
+      "w": 62,
+      "h": 12
+    },
+    {
+      "id": "f_ship",
+      "text": "Arrange Shipping",
+      "x": 1022,
+      "y": 904,
+      "w": 48,
+      "h": 28
+    },
+    {
+      "id": "f_notify",
+      "text": "Send Tracking Info",
+      "x": 1157,
+      "y": 904,
+      "w": 80,
+      "h": 28
+    },
+    {
+      "id": "f_end_label",
+      "text": "Shipment Complete",
+      "x": 1289,
+      "y": 937,
+      "w": 50,
+      "h": 25
+    },
+    {
+      "id": "ff5_label",
+      "text": "Yes",
+      "x": 936,
+      "y": 894,
+      "w": 18,
+      "h": 12
+    },
+    {
+      "id": "ff6_label",
+      "text": "No",
+      "x": 650,
+      "y": 959,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "id": "Pool_Fin",
+      "text": "Finance",
+      "x": 203,
+      "y": 1158,
+      "w": 14,
+      "h": 43
+    },
+    {
+      "id": "fi_start_label",
+      "text": "Payment Received",
+      "x": 690,
+      "y": 1197,
+      "w": 48,
+      "h": 25
+    },
+    {
+      "id": "fi_verify",
+      "text": "Verify Payment",
+      "x": 855,
+      "y": 1172,
+      "w": 81,
+      "h": 14
+    },
+    {
+      "id": "fi_invoice",
+      "text": "Generate Invoice",
+      "x": 1020,
+      "y": 1164,
+      "w": 53,
+      "h": 28
+    },
+    {
+      "id": "fi_send",
+      "text": "Send Invoice",
+      "x": 1160,
+      "y": 1172,
+      "w": 69,
+      "h": 14
+    },
+    {
+      "id": "fi_record",
+      "text": "Record Revenue",
+      "x": 1321,
+      "y": 1164,
+      "w": 48,
+      "h": 28
+    },
+    {
+      "id": "fi_end_label",
+      "text": "Revenue Recorded",
+      "x": 1439,
+      "y": 1197,
+      "w": 49,
+      "h": 25
+    },
+    {
+      "id": "MF_order_label",
+      "text": "Order Details",
+      "x": 397,
+      "y": 432,
+      "w": 65,
+      "h": 12
+    },
+    {
+      "id": "MF_avail_label",
+      "text": "Availability",
+      "x": 557,
+      "y": 466,
+      "w": 52,
+      "h": 12
+    },
+    {
+      "id": "MF_fulfill_label",
+      "text": "Fulfillment Request",
+      "x": 810,
+      "y": 714,
+      "w": 53,
+      "h": 25
+    },
+    {
+      "id": "MF_payment_label",
+      "text": "Payment",
+      "x": 1778,
+      "y": 759,
+      "w": 43,
+      "h": 12
+    },
+    {
+      "id": "MF_tracking_label",
+      "text": "Tracking Info",
+      "x": 1648,
+      "y": 619,
+      "w": 63,
+      "h": 12
+    },
+    {
+      "id": "MF_invoice_label",
+      "text": "Invoice",
+      "x": 1903,
+      "y": 774,
+      "w": 35,
+      "h": 12
+    }
+  ],
+  "issues": []
+}
